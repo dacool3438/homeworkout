@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-version" content="2026-11-16-13">
+<meta name="app-version" content="2026-11-30-1">
 <meta name="theme-color" content="#F3E9DC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#231B18" media="(prefers-color-scheme: dark)">
 <title>FitMemo</title>
@@ -753,6 +753,7 @@ const MUSCLE = {
   arms:    { label:'腕' },
   legs:    { label:'脚/尻' },
   abs:     { label:'腹筋' },
+  bonus:   { label:'ボーナス' },
 };
 
 const PROGRAM = {
@@ -779,6 +780,7 @@ const PROGRAM = {
       { id:'tue6', name:'プランク', muscle:'abs', sets:3, reps:'30-45秒', rir:'1', tempo:'通常', rest:45, yt:'プランク フォーム' },
       { id:'tue7', name:'ダンベルロシアンツイスト', muscle:'abs', sets:3, reps:'15-20（片道）', rir:'1', tempo:'通常', rest:45, yt:'ダンベル ロシアンツイスト フォーム' },
       { id:'tue8', name:'レッグレイズ', muscle:'abs', sets:3, reps:'12-15', rir:'1', tempo:'通常', rest:45, yt:'レッグレイズ フォーム' },
+      { id:'tue9', name:'10分間サーキット（できるだけ多く）', muscle:'bonus', sets:1, reps:'10分', repLabel:'時間', rir:'2', tempo:'通常', rest:600, unit:'周', noWeight:true, timerLabel:'10分タイマー開始', yt:'シンディ CrossFit ワークアウト フォーム', note:'ダンベルローイング左右各5回（10kg）→ 腕立て伏せ10回 → スクワット15回、を1周として、10分間でできるだけ多く周回する。数えるのは周数だけ。余裕を2回ほど残して止める。木曜と金曜の主な種目の重さや回数が落ちたら、このメニューは外す（2週間を目安に判断）。トム・ホランドが行うとされる20分間のメニューを、懸垂バーなし・減量中向けに半分にした形。' },
     ]
   },
   thu: {
@@ -856,7 +858,7 @@ function saveLog(){
 }
 function setNote(text){ const el = document.getElementById('logNote'); if(el) el.textContent = text; }
 
-function repUnit(ex){ return /秒/.test(String(ex.reps)) ? '秒' : '回'; }
+function repUnit(ex){ if(ex.unit) return ex.unit; return /秒/.test(String(ex.reps)) ? '秒' : '回'; }
 function hasValue(s){ return s && (String(s.w||'').trim() !== '' || String(s.r||'').trim() !== ''); }
 
 function setValue(exId, idx, field, val){
@@ -902,6 +904,15 @@ function setsHtml(ex){
   for(let i = 0; i < ex.sets; i++){
     const c = cur[i] || {};
     const pv = (prev && prev.sets[i]) || {};
+    if(ex.noWeight){
+      h += '<div class="setrow">'
+        + '<span class="sn">' + (i+1) + '</span>'
+        + '<input type="text" inputmode="decimal" autocomplete="off" data-ex="' + ex.id + '" data-i="' + i + '" data-f="r"'
+        +   ' placeholder="' + (pv.r || '') + '" value="' + (c.r || '') + '" aria-label="' + u + '数">'
+        + '<span class="u">' + u + '</span>'
+        + '</div>';
+      continue;
+    }
     h += '<div class="setrow">'
       + '<span class="sn">' + (i+1) + '</span>'
       + '<input type="text" inputmode="decimal" autocomplete="off" data-ex="' + ex.id + '" data-i="' + i + '" data-f="w"'
@@ -934,7 +945,7 @@ function renderDayTabs(){
 function renderDayInfo(){
   const p = PROGRAM[state.day];
   document.getElementById('dayName').textContent = p.label + '（' + p.part + '）';
-  const totalSets = p.exercises.reduce((s,e)=>s+e.sets,0);
+  const totalSets = p.exercises.reduce((s,e)=>s+(e.noWeight?0:e.sets),0);
   document.getElementById('daySub').textContent = p.exercises.length + '種目 ・ 計' + totalSets + 'セット ・ 60分以内';
 }
 
@@ -957,17 +968,17 @@ function renderExercises(){
       <h3>${ex.name}</h3>
       <div class="ex-meta">
         <span class="it"><span class="mv">${ex.sets}</span><span class="ml">セット</span></span>
-        <span class="it"><span class="mv">${ex.reps}</span><span class="ml">回</span></span>
+        <span class="it"><span class="mv">${ex.reps}</span><span class="ml">${ex.repLabel || '回'}</span></span>
         <span class="it"><span class="mv">${ex.rir}</span><span class="ml">RIR</span></span>
         <span class="it"><span class="mv">${ex.tempo}</span><span class="ml">テンポ</span></span>
-        <span class="it"><span class="mv">${ex.rest}s</span><span class="ml">レスト</span></span>
+        ${ex.timerLabel ? '' : `<span class="it"><span class="mv">${ex.rest}s</span><span class="ml">レスト</span></span>`}
       </div>
       ${ex.note ? `<p class="ex-note"><span class="label-head">ポイント</span>${ex.note}</p>` : ''}
       ${setsHtml(ex)}
       </div>
       <div class="ex-actions">
         <a class="ytbtn" href="${ytUrl}">▶ フォーム動画</a>
-        <button type="button" class="rest-btn" data-rest="${ex.rest}" data-name="${ex.name}">レスト開始 ${ex.rest}秒</button>
+        <button type="button" class="rest-btn" data-rest="${ex.rest}" data-name="${ex.name}">${ex.timerLabel || ('レスト開始 ' + ex.rest + '秒')}</button>
       </div>
     `;
     wrap.appendChild(el);
@@ -984,13 +995,14 @@ function renderExercises(){
   });
 }
 
+function fmtTime(sec){ return sec >= 120 ? Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0') : String(sec); }
 function startRestTimer(seconds, name){
   clearInterval(timerInterval);
   const overlay = document.getElementById('timerOverlay');
   const numEl = document.getElementById('timerNum');
   document.getElementById('timerExName').textContent = name;
   let remaining = seconds;
-  numEl.textContent = remaining;
+  numEl.textContent = fmtTime(remaining);
   overlay.classList.add('show');
 
   timerInterval = setInterval(()=>{
@@ -1002,7 +1014,7 @@ function startRestTimer(seconds, name){
       setTimeout(()=> overlay.classList.remove('show'), 500);
       return;
     }
-    numEl.textContent = remaining;
+    numEl.textContent = fmtTime(remaining);
   }, 1000);
 }
 
