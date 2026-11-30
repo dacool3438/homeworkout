@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-version" content="2026-11-30-1">
+<meta name="app-version" content="2026-11-30-2">
 <meta name="theme-color" content="#F3E9DC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#231B18" media="(prefers-color-scheme: dark)">
 <title>FitMemo</title>
@@ -233,6 +233,7 @@ body{ padding-bottom:calc(var(--s8) + 88px + env(safe-area-inset-bottom, 0px)); 
 .theme-switch__label{ margin:0 var(--s1) 0 10px; }
 .theme-switch button{ padding:4px 14px; border-radius:999px; border-bottom:none; font-size:.8rem; }
 .theme-switch button[aria-pressed="true"]{ background:var(--card); border-bottom:none; box-shadow:0 1px 4px rgba(62,39,35,.12); }
+.lensw{ margin-top:0; margin-left:auto; }
 
 .daybar{
   gap:6px; border-bottom:none; padding:var(--s1) 0; margin:var(--s3) 0 var(--s2);
@@ -451,6 +452,14 @@ details.targets summary{ cursor:pointer; font-size:.85rem; font-weight:500; colo
   <section class="card dayinfo">
     <h2 id="dayName">-</h2>
     <div class="dirow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="daySub">-</span></div>
+    <div class="dirow">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <span class="ditext">メニューの長さ</span>
+      <div class="theme-switch lensw" role="group" aria-label="メニューの長さ">
+        <button type="button" data-len="45">45分版</button>
+        <button type="button" data-len="30">30分版</button>
+      </div>
+    </div>
     <div class="dirow logdate">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>
       <span class="ditext">記録する日</span>
@@ -780,7 +789,7 @@ const PROGRAM = {
       { id:'tue6', name:'プランク', muscle:'abs', sets:3, reps:'30-45秒', rir:'1', tempo:'通常', rest:45, yt:'プランク フォーム' },
       { id:'tue7', name:'ダンベルロシアンツイスト', muscle:'abs', sets:3, reps:'15-20（片道）', rir:'1', tempo:'通常', rest:45, yt:'ダンベル ロシアンツイスト フォーム' },
       { id:'tue8', name:'レッグレイズ', muscle:'abs', sets:3, reps:'12-15', rir:'1', tempo:'通常', rest:45, yt:'レッグレイズ フォーム' },
-      { id:'tue9', name:'10分間サーキット（できるだけ多く）', muscle:'bonus', sets:1, reps:'10分', repLabel:'時間', rir:'2', tempo:'通常', rest:600, unit:'周', noWeight:true, timerLabel:'10分タイマー開始', yt:'シンディ CrossFit ワークアウト フォーム', note:'ダンベルローイング左右各5回（10kg）→ 腕立て伏せ10回 → スクワット15回、を1周として、10分間でできるだけ多く周回する。数えるのは周数だけ。余裕を2回ほど残して止める。木曜と金曜の主な種目の重さや回数が落ちたら、このメニューは外す（2週間を目安に判断）。トム・ホランドが行うとされる20分間のメニューを、懸垂バーなし・減量中向けに半分にした形。' },
+      { id:'tue9', name:'サーキット（できるだけ多く）', muscle:'bonus', sets:1, reps:'5分', repLabel:'時間', rir:'2', tempo:'通常', rest:300, unit:'周', noWeight:true, timerLabel:'タイマー開始', yt:'シンディ CrossFit ワークアウト フォーム', note:'ダンベルローイング左右各5回（10kg）→ 腕立て伏せ10回 → スクワット15回、を1周として、決まった時間（45分版は5分間）でできるだけ多く周回する。数えるのは周数だけ。余裕を2回ほど残して止める。木曜と金曜の主な種目の重さや回数が落ちたら、このメニューは外す（2週間を目安に判断）。トム・ホランドが行うとされる20分間のメニューを、懸垂バーなし・減量中向けに短くした形。' },
     ]
   },
   thu: {
@@ -824,6 +833,28 @@ const PROGRAM = {
     ]
   }
 };
+
+/* ===== 長さ別のセット数（[45分版, 30分版]。0は行わない） ===== */
+const PLAN = {
+  mon1:[4,3], mon2:[4,3], mon3:[3,0], mon4:[4,3], mon5:[3,2], mon6:[0,0], mon7:[3,2],
+  tue1:[3,3], tue2:[4,3], tue3:[3,3], tue4:[2,0], tue5:[3,2], tue6:[2,2], tue7:[0,0], tue8:[2,0], tue9:[1,0],
+  thu1:[4,3], thu2:[3,3], thu3:[4,3], thu4:[3,2], thu5:[2,0], thu6:[3,2], thu7:[0,0], thu8:[0,0], thu9:[0,0], thu10:[0,0],
+  fri1:[4,3], fri2:[3,3], fri3:[0,0], fri4:[2,0], fri5:[2,2], fri6:[0,0], fri7:[4,3], fri8:[2,0],
+  sat1:[3,3], sat2:[5,4], sat3:[3,2], sat4:[2,0], sat5:[2,2], sat6:[2,0], sat7:[0,0]
+};
+const LEN_KEY = 'hometore-len-v1';
+let menuLen = (function(){ try{ return localStorage.getItem(LEN_KEY) === '30' ? 30 : 45; }catch(e){ return 45; } })();
+function exercisesFor(p){
+  const i = menuLen === 30 ? 1 : 0;
+  return p.exercises.map(ex => {
+    const pl = PLAN[ex.id];
+    return pl ? Object.assign({}, ex, { sets: pl[i] }) : ex;
+  }).filter(ex => ex.sets > 0);
+}
+function estMinutes(list){
+  const sec = list.reduce((t, ex) => t + ex.sets * (40 + ex.rest), 0);
+  return Math.round(sec / 60) + (menuLen === 30 ? 3 : 5);
+}
 
 const DAY_ORDER = ['mon','tue','thu','fri','sat'];
 const SVG = d => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
@@ -945,8 +976,10 @@ function renderDayTabs(){
 function renderDayInfo(){
   const p = PROGRAM[state.day];
   document.getElementById('dayName').textContent = p.label + '（' + p.part + '）';
-  const totalSets = p.exercises.reduce((s,e)=>s+(e.noWeight?0:e.sets),0);
-  document.getElementById('daySub').textContent = p.exercises.length + '種目 ・ 計' + totalSets + 'セット ・ 60分以内';
+  const list = exercisesFor(p);
+  const totalSets = list.reduce((s,e)=>s+(e.noWeight?0:e.sets),0);
+  document.getElementById('daySub').textContent = list.length + '種目 ・ 計' + totalSets + 'セット ・ 目安 約' + estMinutes(list) + '分';
+  document.querySelectorAll('.lensw button').forEach(b => b.setAttribute('aria-pressed', String(parseInt(b.dataset.len,10) === menuLen)));
 }
 
 function renderExercises(){
@@ -954,7 +987,7 @@ function renderExercises(){
   wrap.innerHTML = '';
   const p = PROGRAM[state.day];
 
-  p.exercises.forEach((ex, idx)=>{
+  exercisesFor(p).forEach((ex, idx)=>{
     const m = MUSCLE[ex.muscle];
     const ytUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.yt || ex.name + ' フォーム');
     const el = document.createElement('article');
@@ -978,7 +1011,7 @@ function renderExercises(){
       </div>
       <div class="ex-actions">
         <a class="ytbtn" href="${ytUrl}">▶ フォーム動画</a>
-        <button type="button" class="rest-btn" data-rest="${ex.rest}" data-name="${ex.name}">${ex.timerLabel || ('レスト開始 ' + ex.rest + '秒')}</button>
+        <button type="button" class="rest-btn" data-rest="${ex.rest}" data-name="${ex.name}">${ex.timerLabel ? (Math.round(ex.rest/60) + '分' + ex.timerLabel) : ('レスト開始 ' + ex.rest + '秒')}</button>
       </div>
     `;
     wrap.appendChild(el);
@@ -1109,6 +1142,15 @@ function renderCal(id, kind){
   box.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', ()=> pickDate(b.dataset.d)));
   const t = box.querySelector('[data-today]'); if(t) t.addEventListener('click', ()=> pickDate(today));
 }
+
+/* ===== メニューの長さ ===== */
+document.querySelectorAll('.lensw button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    menuLen = parseInt(b.dataset.len, 10) === 30 ? 30 : 45;
+    try{ localStorage.setItem(LEN_KEY, String(menuLen)); }catch(e){}
+    refresh();
+  });
+});
 
 /* ===== この日の入力をリセット ===== */
 document.getElementById('resetBtn').addEventListener('click', ()=>{
