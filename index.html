@@ -310,6 +310,7 @@ header{ margin-bottom:var(--s3); }
   flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
   background:var(--hairline-soft); border:none; border-radius:999px; padding:10px 0; font-size:.88rem; color:var(--ink);
 }
+.ex-actions .igbtn{ flex:.8; }
 .ex-actions .rest-btn{
   flex:1.3; border:1.5px solid var(--accent); color:var(--accent); background:var(--card);
   border-radius:999px; padding:10px 0;
@@ -676,9 +677,9 @@ details.targets summary{ cursor:pointer; font-size:.85rem; font-weight:500; colo
       <dt>ユニラテラル種目</dt>
       <dd>片手・片脚で行う種目。左右別に効かせられるため、軽いダンベルでも負荷を高めやすい。</dd>
       <dt>週のスケジュール</dt>
-      <dd>月・火・木・金・日がトレーニング日、水・土が休養日（胸特化の翌日にすぐ肩特化が来ないよう、間に休養日を挟む配置にしています）。</dd>
+      <dd>月・火・木・金・日がトレーニング日、水・土が休養日（胸と背中の日の翌日にすぐ肩特化が来ないよう、間に休養日を挟む配置にしています。背中は木曜と金曜の週2回）。</dd>
       <dt>▶ ボタン</dt>
-      <dd>その種目のフォーム解説動画をYouTubeで検索して開く。</dd>
+      <dd>その種目のフォーム解説動画をYouTubeで検索して開く。「◎ インスタ」ボタンがある種目は、保存したインスタのリールに飛ぶ。</dd>
       <dt>⏱ レスト開始</dt>
       <dd>その種目のセット間レストのタイマーを起動する。</dd>
       <dt>💬 Claudeに相談</dt>
@@ -770,25 +771,27 @@ const PROGRAM = {
     dow:'月', label:'Push A', part:'胸・肩・三頭',
     exercises: [
       { id:'mon1', name:'インクラインDBプレス', muscle:'chest', sets:4, reps:'8-12', rir:'2', tempo:'3010', rest:90, yt:'ダンベル インクラインプレス フォーム' },
-      { id:'mon2', name:'シーテッドDBショルダープレス', muscle:'shoulder', sets:4, reps:'10-15', rir:'2', tempo:'2011', rest:90, yt:'ダンベル ショルダープレス フォーム' },
+      { id:'mon2', ig:'https://www.instagram.com/reel/DdYZX0vRnL8/', name:'シーテッドDBショルダープレス', muscle:'shoulder', sets:4, reps:'10-15', rir:'2', tempo:'2011', rest:90, yt:'ダンベル ショルダープレス フォーム' },
       { id:'mon3', name:'フラットDBフライ', muscle:'chest', sets:3, reps:'12-15', rir:'1-2', tempo:'3110', rest:60, yt:'ダンベルフライ フォーム' },
-      { id:'mon4', name:'サイドレイズ（最終セットのみマイオレップ）', muscle:'shoulder', sets:4, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'サイドレイズ フォーム' },
-      { id:'mon5', name:'DBオーバーヘッドトライセップスエクステンション', muscle:'arms', sets:3, reps:'12-15', rir:'1', tempo:'3010', rest:60, yt:'ダンベル オーバーヘッドトライセプスエクステンション' },
+      { id:'mon4', ig:'https://www.instagram.com/reel/DVvHFXpkRSi/', name:'サイドレイズ（最終セットのみマイオレップ）', muscle:'shoulder', sets:4, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'サイドレイズ フォーム' },
+      { id:'mon5', ig:'https://www.instagram.com/reel/Dgodl8lv7bn/', name:'DBオーバーヘッドトライセップスエクステンション', muscle:'arms', sets:3, reps:'12-15', rir:'1', tempo:'3010', rest:60, yt:'ダンベル オーバーヘッドトライセプスエクステンション' },
       { id:'mon6', name:'クローズグリップDBフロアプレス', muscle:'arms', sets:3, reps:'12-15', rir:'1', tempo:'3010', rest:60, yt:'クローズグリップ ダンベル フロアプレス フォーム' },
+      { id:'mon8', ig:'https://www.instagram.com/reel/DVX8SJ6ETq3/', name:'リバースデクラインプレス（腰を上げて・大胸筋下部）', muscle:'chest', sets:3, reps:'10-12', rir:'1', tempo:'3010', rest:60, yt:'リバースデクラインプレス ダンベル フォーム', note:'仰向けでお尻を持ち上げ、肩から膝までを斜めにした姿勢で行う。手のひら同士を向かい合わせて持ち、真上ではなく少しお腹側・中央へ寄せる軌道で押し上げる。肘が床につく手前まで3秒かけて下ろす。' },
       { id:'mon7', name:'チェアディップス（前傾姿勢・大胸筋下部）', muscle:'chest', sets:3, reps:'12-15', rir:'1', tempo:'4010', rest:60, yt:'チェアディップス 前傾姿勢 下部胸筋 フォーム', note:'上体を前に倒し、肘は45度ほど開いて沈む。下ろす動きを4秒かける。15回×3セットで余裕が出たら、リュックに本やペットボトルを入れて背負い、重さを足す（金曜の荷重ディップスと同じ考え方）。' },
     ]
   },
   tue: {
     dow:'火', label:'Lower + Glute', tab:'Lower', part:'脚・お尻・腹筋',
     exercises: [
-      { id:'tue1', name:'ブルガリアンスクワット', muscle:'legs', sets:3, reps:'10-12/脚', rir:'2', tempo:'2010', rest:90, yt:'ブルガリアンスクワット フォーム' },
+      { id:'tue1', ig:'https://www.instagram.com/reel/DciYT7SxWJZ/', name:'ブルガリアンスクワット', muscle:'legs', sets:3, reps:'10-12/脚', rir:'2', tempo:'2010', rest:90, yt:'ブルガリアンスクワット フォーム' },
       { id:'tue2', name:'ルーマニアンデッドリフト', muscle:'legs', sets:4, reps:'10-15', rir:'1-2', tempo:'3010', rest:90, yt:'ダンベル ルーマニアンデッドリフト フォーム' },
       { id:'tue3', name:'シングルレッグヒップスラスト', muscle:'legs', sets:4, reps:'12-15/脚', rir:'1', tempo:'2011', rest:60, yt:'片脚ヒップスラスト フォーム' },
+      { id:'tue10', ig:'https://www.instagram.com/reel/Dc0YjSKTNna/', name:'リバースノルディックカール（浅い角度から）', muscle:'legs', sets:2, reps:'8-12', rir:'2', tempo:'3010', rest:75, yt:'リバースノルディックカール フォーム', note:'膝立ちになり、お尻を締めて膝から頭まで一直線のまま後ろへ倒れ、前ももの力で起き上がる。最初は少し倒れるだけの浅い角度で始め、膝が痛まない範囲で回ごとに深くする。膝の下にはタオルを敷く。' },
       { id:'tue4', name:'ゴブレットスクワット', muscle:'legs', sets:3, reps:'15-20', rir:'1', tempo:'通常', rest:60, yt:'ゴブレットスクワット フォーム' },
-      { id:'tue5', name:'片脚スタンディングカーフレイズ', muscle:'legs', sets:3, reps:'15-20/脚', rir:'1', tempo:'通常', rest:45, yt:'片脚カーフレイズ フォーム' },
-      { id:'tue6', name:'プランク', muscle:'abs', sets:3, reps:'30-45秒', rir:'1', tempo:'通常', rest:45, yt:'プランク フォーム' },
+      { id:'tue5', ig:'https://www.instagram.com/reel/DgQqQdVTKIy/', name:'片脚スタンディングカーフレイズ', muscle:'legs', sets:3, reps:'15-20/脚', rir:'1', tempo:'通常', rest:45, yt:'片脚カーフレイズ フォーム' },
+      { id:'tue6', ig:'https://www.instagram.com/reel/DgYZFMYzQBE/', name:'プランク', muscle:'abs', sets:3, reps:'30-45秒', rir:'1', tempo:'通常', rest:45, yt:'プランク フォーム' },
       { id:'tue7', name:'ダンベルロシアンツイスト', muscle:'abs', sets:3, reps:'15-20（片道）', rir:'1', tempo:'通常', rest:45, yt:'ダンベル ロシアンツイスト フォーム' },
-      { id:'tue8', name:'レッグレイズ', muscle:'abs', sets:3, reps:'12-15', rir:'1', tempo:'通常', rest:45, yt:'レッグレイズ フォーム' },
+      { id:'tue8', ig:'https://www.instagram.com/reel/DdxS1lzzI2l/', name:'レッグレイズ（骨盤を丸めて・下腹部）', muscle:'abs', sets:3, reps:'10-12', rir:'1', tempo:'3010', rest:45, yt:'レッグレイズ 骨盤後傾 下腹部 フォーム', note:'仰向けで骨盤を丸め、腰をベンチや床に押し付けたまま行う。脚を真上まで上げ、骨盤の角度を保ったまま約45度まで3秒かけて下ろす。腰が浮く手前で止め、反動ではなく下腹部で骨盤を持ち上げるように戻す。' },
       { id:'tue9', name:'サーキット（できるだけ多く）', muscle:'bonus', sets:1, reps:'5分', repLabel:'時間', rir:'2', tempo:'通常', rest:300, unit:'周', noWeight:true, timerLabel:'タイマー開始', yt:'シンディ CrossFit ワークアウト フォーム', note:'ダンベルローイング左右各5回（10kg）→ 腕立て伏せ10回 → スクワット15回、を1周として、決まった時間（45分版は5分間）でできるだけ多く周回する。数えるのは周数だけ。余裕を2回ほど残して止める。木曜と金曜の主な種目の重さや回数が落ちたら、このメニューは外す（2週間を目安に判断）。トム・ホランドが行うとされる20分間のメニューを、懸垂バーなし・減量中向けに短くした形。' },
     ]
   },
@@ -797,21 +800,25 @@ const PROGRAM = {
     exercises: [
       { id:'thu1', name:'ワンハンドDBロー', muscle:'back', sets:4, reps:'10-15', rir:'1-2', tempo:'2011', rest:90, yt:'ダンベル ワンハンドロー フォーム', note:'肘を体の横に沿わせたまま、腰の方向へ引く。肘を外へ開くと背中より腕に効きやすい。' },
       { id:'thu2', name:'チェストサポーテッドロー', muscle:'back', sets:3, reps:'12-15', rir:'1-2', tempo:'2011', rest:75, yt:'チェストサポーテッドロー ダンベル フォーム' },
-      { id:'thu4', name:'リアデルトフライ', muscle:'shoulder', sets:4, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'リアデルトフライ ダンベル フォーム' },
+      { id:'thu4', ig:'https://www.instagram.com/reel/DVvHFXpkRSi/', name:'リアデルトフライ', muscle:'shoulder', sets:4, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'リアデルトフライ ダンベル フォーム' },
+      { id:'thu11', ig:'https://www.instagram.com/reel/DfJmy-1osrP/', name:'リバースカール（手のひら下向き・前腕）', muscle:'arms', sets:2, reps:'12-15', rir:'1', tempo:'2010', rest:45, yt:'ダンベル リバースカール フォーム', note:'手の甲を上にしてダンベルを持ち、肘を体の横に固定したまま巻き上げる。前腕の上側（腕橈骨筋）と腕の太さに効く。下ろす動きは2秒。' },
       { id:'thu5', name:'DBシュラッグ', muscle:'back', sets:3, reps:'12-15', rir:'1', tempo:'通常', rest:60, yt:'ダンベルシュラッグ フォーム' },
       { id:'thu3', name:'DBプルオーバー（広背筋・背中の広がり）', muscle:'back', sets:4, reps:'12-15', rir:'1-2', tempo:'3010', rest:60, yt:'ダンベルプルオーバー 広背筋 フォーム', note:'ベンチに肩甲骨の下あたりを乗せ、ダンベルを両手で持つ。肘を軽く曲げたまま、頭の後ろへ下ろして背中を伸ばし、腕を振り上げずに脇の下の筋肉で引き戻す。下ろす動きは3秒。2セットから4セットに増やした種目。' },
-      { id:'thu6', name:'インクラインDBカール', muscle:'arms', sets:3, reps:'10-12', rir:'1', tempo:'3010', rest:60, yt:'インクラインダンベルカール フォーム' },
-      { id:'thu7', name:'ハンマーカール', muscle:'arms', sets:2, reps:'12-15', rir:'1', tempo:'通常', rest:45, yt:'ハンマーカール フォーム' },
-      { id:'thu8', name:'DBリストカール（手のひら上向き）', muscle:'arms', sets:3, reps:'15-20', rir:'1', tempo:'通常', rest:30, yt:'ダンベル リストカール フォーム' },
-      { id:'thu9', name:'DBリバースリストカール（手のひら下向き）', muscle:'arms', sets:3, reps:'15-20', rir:'1', tempo:'通常', rest:30, yt:'ダンベル リバースリストカール フォーム' },
+      { id:'thu6', ig:'https://www.instagram.com/reel/Dege89yzNff/', name:'インクラインDBカール', muscle:'arms', sets:3, reps:'10-12', rir:'1', tempo:'3010', rest:60, yt:'インクラインダンベルカール フォーム' },
+      { id:'thu7', ig:'https://www.instagram.com/reel/DgdSbG7Ss98/', name:'ハンマーカール', muscle:'arms', sets:2, reps:'12-15', rir:'1', tempo:'通常', rest:45, yt:'ハンマーカール フォーム' },
+      { id:'thu8', ig:'https://www.instagram.com/reel/DfJmy-1osrP/', name:'DBリストカール（手のひら上向き）', muscle:'arms', sets:3, reps:'15-20', rir:'1', tempo:'通常', rest:30, yt:'ダンベル リストカール フォーム' },
+      { id:'thu9', ig:'https://www.instagram.com/reel/DfJmy-1osrP/', name:'DBリバースリストカール（手のひら下向き）', muscle:'arms', sets:3, reps:'15-20', rir:'1', tempo:'通常', rest:30, yt:'ダンベル リバースリストカール フォーム' },
       { id:'thu10', name:'ファーマーズキャリー', muscle:'arms', sets:3, reps:'30-40秒', rir:'1', tempo:'通常', rest:45, yt:'ファーマーズキャリー ダンベル フォーム' },
     ]
   },
   fri: {
-    dow:'金', label:'胸特化', part:'胸',
+    dow:'金', label:'胸＋背中', part:'胸・背中・二頭',
     exercises: [
       { id:'fri1', name:'フラットDBプレス', muscle:'chest', sets:4, reps:'8-12', rir:'2', tempo:'3010', rest:90, yt:'ダンベルプレス フォーム', note:'下ろす動きを3秒かけ、胸の下側が伸びる位置まで深く下ろす。全セット上限の12回に届いたら、次回は下ろす時間を4秒にして負荷を上げる（DBが10kgまでのため）。' },
+      { id:'fri9', name:'ワンハンドDBロー（広背筋）', muscle:'back', sets:4, reps:'10-15', rir:'1-2', tempo:'2011', rest:75, yt:'ダンベル ワンハンドロー 広背筋 フォーム', note:'肘を体の横に沿わせたまま、腰の方向へ引いて広背筋で引く。肘を外へ開くと腕に逃げやすい。フラットDBプレスと1セットずつ交互に行い、プレスの休憩中にこの種目をする。' },
       { id:'fri7', key:true, name:'前傾チェアディップス（荷重・大胸筋下部）', muscle:'chest', sets:4, reps:'8-12', rir:'1-2', tempo:'4010', rest:90, yt:'チェアディップス 前傾姿勢 胸 リュック 荷重', note:'胸の下部を狙う中心種目。上体を前に倒し、胸が足の方へ向かう意識で沈む。下ろす動きは4秒。リュックにペットボトルや本を入れて背負い、8〜12回の範囲で限界の2〜3回手前で止まる重さにする。12回×全セットできたら重さを足す。肩に痛みが出たら深く沈みすぎない。' },
+      { id:'fri10', name:'DBプルオーバー（広背筋・背中の広がり）', muscle:'back', sets:3, reps:'12-15', rir:'1-2', tempo:'3010', rest:60, yt:'ダンベルプルオーバー 広背筋 フォーム', note:'ベンチに肩甲骨の下あたりを乗せ、ダンベルを両手で持つ。肘を軽く曲げたまま頭の後ろへ3秒かけて下ろし、腕を振り上げずに脇の下の筋肉で引き戻す。前傾ディップスと交互に行う。' },
+      { id:'fri11', ig:'https://www.instagram.com/reel/DgdSbG7Ss98/', name:'ハンマーカール', muscle:'arms', sets:2, reps:'12-15', rir:'1', tempo:'通常', rest:45, yt:'ハンマーカール フォーム', note:'手のひら同士を向かい合わせて持ち、肘を固定して巻き上げる。二頭筋と前腕を同時に鍛える。' },
       { id:'fri2', name:'インクラインDBプレス（浅め15〜20度）', muscle:'chest', sets:3, reps:'10-12', rir:'1-2', tempo:'2011', rest:75, yt:'インクラインダンベルプレス 15度 フォーム' },
       { id:'fri3', name:'スヴェンドプレス', muscle:'chest', sets:3, reps:'15', rir:'1', tempo:'通常', rest:60, yt:'スヴェンドプレス フォーム' },
       { id:'fri4', name:'フラットDBフライ（ストレッチ強調）', muscle:'chest', sets:3, reps:'12-15', rir:'1', tempo:'4010', rest:60, yt:'ダンベルフライ ストレッチ フォーム' },
@@ -824,9 +831,10 @@ const PROGRAM = {
     dow:'日', label:'肩特化', part:'肩・補助',
     exercises: [
       { id:'sat1', name:'アーノルドプレス', muscle:'shoulder', sets:3, reps:'10-12', rir:'1-2', tempo:'2011', rest:90, yt:'アーノルドプレス フォーム' },
-      { id:'sat2', name:'サイドレイズ', muscle:'shoulder', sets:5, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'サイドレイズ フォーム' },
-      { id:'sat3', name:'リーニングサイドレイズ（体を傾けて）', muscle:'shoulder', sets:3, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'リーニングサイドレイズ ダンベル フォーム' },
+      { id:'sat2', ig:'https://www.instagram.com/reel/DVvHFXpkRSi/', name:'サイドレイズ', muscle:'shoulder', sets:5, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'サイドレイズ フォーム' },
+      { id:'sat3', ig:'https://www.instagram.com/reel/DVvHFXpkRSi/', name:'リーニングサイドレイズ（体を傾けて）', muscle:'shoulder', sets:3, reps:'15-20', rir:'0-1', tempo:'通常', rest:45, yt:'リーニングサイドレイズ ダンベル フォーム' },
       { id:'sat4', name:'インクラインDBフライ', muscle:'chest', sets:3, reps:'12-15', rir:'1', tempo:'通常', rest:60, yt:'インクラインダンベルフライ フォーム' },
+      { id:'sat8', ig:'https://www.instagram.com/reel/Dege89yzNff/', name:'スカルクラッシャー（三頭筋）', muscle:'arms', sets:2, reps:'10-15', rir:'1', tempo:'3010', rest:60, yt:'ダンベル スカルクラッシャー フォーム', note:'仰向けで両手のダンベルを顔の上に持ち、上腕を少し頭側へ傾けたまま肘だけを曲げ、3秒かけて頭の横へ下ろす。肘を外へ開かず、伸ばすときも上腕は動かさない。' },
       { id:'sat5', name:'ダイヤモンドプッシュアップ', muscle:'arms', sets:3, reps:'限界', rir:'0', tempo:'通常', rest:60, yt:'ダイヤモンドプッシュアップ フォーム' },
       { id:'sat6', name:'片脚ヒップスラスト', muscle:'legs', sets:3, reps:'15-20/脚', rir:'1', tempo:'通常', rest:60, yt:'片脚ヒップスラスト フォーム' },
       { id:'sat7', name:'カーフレイズ', muscle:'legs', sets:2, reps:'15-20', rir:'1', tempo:'通常', rest:45, yt:'ダンベル カーフレイズ フォーム' },
@@ -836,11 +844,11 @@ const PROGRAM = {
 
 /* ===== 長さ別のセット数（[45分版, 30分版]。0は行わない） ===== */
 const PLAN = {
-  mon1:[4,3], mon2:[4,3], mon3:[3,0], mon4:[4,3], mon5:[3,2], mon6:[0,0], mon7:[3,2],
-  tue1:[3,3], tue2:[4,3], tue3:[3,3], tue4:[2,0], tue5:[3,2], tue6:[2,2], tue7:[0,0], tue8:[2,0], tue9:[1,0],
-  thu1:[4,3], thu2:[3,3], thu3:[4,3], thu4:[3,2], thu5:[2,0], thu6:[3,2], thu7:[0,0], thu8:[0,0], thu9:[0,0], thu10:[0,0],
-  fri1:[4,3], fri2:[3,3], fri3:[0,0], fri4:[2,0], fri5:[2,2], fri6:[0,0], fri7:[4,3], fri8:[2,0],
-  sat1:[3,3], sat2:[5,4], sat3:[3,2], sat4:[2,0], sat5:[2,2], sat6:[2,0], sat7:[0,0]
+  mon1:[4,3], mon2:[4,3], mon3:[3,0], mon4:[4,3], mon5:[3,2], mon6:[0,0], mon7:[0,0], mon8:[3,2],
+  tue1:[3,3], tue2:[4,3], tue3:[3,3], tue4:[0,0], tue10:[2,0], tue5:[3,2], tue6:[2,2], tue7:[0,0], tue8:[2,0], tue9:[1,0],
+  thu1:[4,3], thu2:[3,3], thu3:[4,3], thu4:[3,2], thu5:[0,0], thu11:[2,0], thu6:[3,2], thu7:[0,0], thu8:[0,0], thu9:[0,0], thu10:[0,0],
+  fri1:[4,3], fri9:[4,3], fri7:[3,2], fri10:[3,2], fri11:[2,0], fri2:[0,0], fri3:[0,0], fri4:[0,0], fri5:[0,0], fri6:[0,0], fri8:[0,0],
+  sat1:[3,3], sat2:[5,4], sat3:[3,2], sat4:[2,0], sat5:[0,0], sat8:[2,2], sat6:[2,0], sat7:[0,0]
 };
 const LEN_KEY = 'hometore-len-v1';
 let menuLen = (function(){ try{ return localStorage.getItem(LEN_KEY) === '30' ? 30 : 45; }catch(e){ return 45; } })();
@@ -1011,6 +1019,7 @@ function renderExercises(){
       </div>
       <div class="ex-actions">
         <a class="ytbtn" href="${ytUrl}">▶ フォーム動画</a>
+        ${ex.ig ? `<a class="ytbtn igbtn" href="${ex.ig}" target="_blank" rel="noopener">◎ インスタ</a>` : ''}
         <button type="button" class="rest-btn" data-rest="${ex.rest}" data-name="${ex.name}">${ex.timerLabel ? (Math.round(ex.rest/60) + '分' + ex.timerLabel) : ('レスト開始 ' + ex.rest + '秒')}</button>
       </div>
     `;
